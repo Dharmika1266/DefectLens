@@ -228,4 +228,23 @@ postman_collection.json
 
 ## Author
 
-DefectLens – Visual Reference-Gallery Defect Inspector
+DefectLens – Dharmika Gajera
+
+
+## AI Assistance and Chatbot Conversation Links
+
+ChatGPT was used as a supporting tool during the development of DefectLens for technical discussions, understanding concepts, debugging assistance, and resolving implementation issues.
+
+The conversations helped with:
+- Understanding PyTorch and MobileNetV3.
+- Understanding image feature extraction and cosine similarity.
+- FastAPI and MongoDB implementation discussions.
+- API testing and debugging.
+- Understanding model evaluation and similarity threshold calibration.
+- Documentation and project structure guidance.
+
+### ChatGPT Conversation Links
+
+1. **DefectLens Project Development:** https://chatgpt.com/c/6b22622f-b054-83ee-bbda-7718aa82e162
+
+*Note: These links are shared for transparency and documentation of AI-assisted learning and development.*
