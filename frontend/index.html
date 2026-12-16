@@ -1,0 +1,128 @@
+
+<!--
+File: index.html
+Project: DefectLens
+Location: DefectLense/frontend/index.html
+Purpose: Main user interface for uploading images,
+         viewing defect inspection results, gallery and statistics.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DefectLens - Defect Inspector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">DefectLens</div>
+    <p>Visual Reference-Gallery Defect Inspector</p>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Component Inspection Dashboard</h1>
+        <p>Upload a component image to detect possible visual defects.</p>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Inspections</h3>
+            <p id="totalInspections">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>PASS</h3>
+            <p id="passCount">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>DEFECT</h3>
+            <p id="defectCount">0</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Inspect Component</h2>
+
+        <form id="inspectionForm">
+            <label for="componentName">Component Name</label>
+            <input
+                type="text"
+                id="componentName"
+                placeholder="Example: Metal Component"
+            >
+
+            <label for="inspectionImage">Select Image</label>
+           <input
+                    type="file"
+                    id="inspectionImage"
+                    accept=".jpg,.jpeg,.jfif,.png,.webp"
+                    required
+                >
+
+            <img id="imagePreview" alt="Selected image preview">
+
+            <button type="submit" id="inspectButton">
+                Inspect Image
+            </button>
+        </form>
+
+        <p id="statusMessage"></p>
+    </section>
+
+    <section class="panel" id="resultSection" hidden>
+        <h2>Inspection Result</h2>
+
+        <div id="verdictBadge"></div>
+
+        <p>
+            Similarity Score:
+            <strong id="similarityScore">-</strong>
+        </p>
+
+        <p>
+            Threshold:
+            <strong id="thresholdValue">-</strong>
+        </p>
+
+        <h3>Top 3 Matching References</h3>
+        <div id="matchesContainer" class="matches-grid"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Inspection History</h2>
+        <button id="refreshHistory">Refresh History</button>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Verdict</th>
+                        <th>Similarity</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Reference Gallery</h2>
+        <div id="referenceGallery" class="gallery-grid"></div>
+    </section>
+
+</main>
+
+<footer>
+    DefectLens | AI-Based Visual Defect Inspection
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
